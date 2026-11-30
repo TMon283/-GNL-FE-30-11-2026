@@ -1,6 +1,9 @@
+import ProductRow from './ProductRow.jsx';
+import { categoryNames as defaultCategoryNames } from '../data/sample.js';
+
 const columns = ['Tên', 'SKU', 'Danh mục', 'Giá', 'Tồn kho', 'Trạng thái', 'Thao tác'];
 
-export default function ProductTable({ products, categoryNames = {}, onEdit, onDelete }) {
+export default function ProductTable({ products, categoryNames = defaultCategoryNames, onEdit, onDelete }) {
   return (
     <table className="product-table" data-testid="product-table">
       <thead>
@@ -10,7 +13,6 @@ export default function ProductTable({ products, categoryNames = {}, onEdit, onD
           ))}
         </tr>
       </thead>
-
       <tbody>
         {products.map((product) => (
           <ProductRow
@@ -25,6 +27,3 @@ export default function ProductTable({ products, categoryNames = {}, onEdit, onD
     </table>
   );
 }
-
-
-import ProductRow from "./ProductRow"

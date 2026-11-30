@@ -1,36 +1,353 @@
-/* HOAN_THIEN: viết CSS cho bài làm tại đây (hoặc tách thành nhiều tệp CSS nhỏ). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: #1f2937;
+  background: #f3f4f6;
 }
 
-header {
-  background-color: rgb(203, 10, 10);
-  color: white;
-  font-weight: 600;
-  font-size: small;
-  align-content: center;
-  height: 36px;
-  padding-left: 15px;
+/* ---------- Header ---------- */
+.site-header {
+  background: #b91c1c;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 12px 24px;
 }
 
-main {
+/* ---------- Trang ---------- */
+.page {
+  max-width: 1068px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.page-narrow {
+  max-width: 640px;
+}
+
+.page-head {
   display: flex;
   align-items: center;
-  justify-self: auto;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
 }
 
-main button{
-  height: 30px;
-  background-color: red;
-  color: white;
-  border: none;
-  border-radius: 5px;
+.page-head h1 {
+  margin: 0;
+  font-size: 24px;
 }
 
-main h1{
-  font-size: large;
-  margin-right: 700px;
-  margin-left: 100px;
+/* ---------- Nút ---------- */
+.btn {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  color: #1f2937;
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  background: #f9fafb;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #fff;
+  padding: 8px 16px;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #991b1b;
+}
+
+.btn-sm {
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.btn-danger-outline {
+  color: #dc2626;
+  border-color: #fca5a5;
+}
+
+/* ---------- Thanh tìm kiếm / lọc ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.input {
+  font: inherit;
+  font-size: 14px;
+  padding: 7px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.toolbar input {
+  flex: 1 1 240px;
+}
+
+.toolbar select {
+  flex: 0 1 200px;
+}
+
+/* ---------- Bảng ---------- */
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  font-size: 14px;
+}
+
+.product-table th,
+.product-table td {
+  text-align: left;
+  padding: 13px 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.product-table th {
+  background: #f9fafb;
+  font-weight: 600;
+}
+
+.product-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.product-status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.product-status.is-active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.product-status.is-inactive {
+  background: #e5e7eb;
+  color: #4b5563;
+}
+
+.out-of-stock {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.product-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* ---------- Trạng thái tải / lỗi / rỗng ---------- */
+.state-box {
+  background: #fff;
+  border-radius: 6px;
+  padding: 32px 16px;
+  text-align: center;
+  color: #4b5563;
+}
+
+.state-error p {
+  color: #b91c1c;
+  margin-top: 0;
+}
+
+/* ---------- Phân trang ---------- */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* ---------- Form ---------- */
+.product-form {
+  background: #fff;
+  border-radius: 6px;
+  padding: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.form-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.form-field .input[aria-invalid='true'] {
+  border-color: #dc2626;
+}
+
+.field-error,
+.form-error {
+  margin: 0;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* ---------- Hộp xác nhận ---------- */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.dialog {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+}
+
+.dialog h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  max-width: calc(100vw - 32px);
+  background: #111827;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  z-index: 60;
+}
+
+/* ---------- Điện thoại (< 768px): mỗi sản phẩm là một thẻ ---------- */
+@media (max-width: 767.98px) {
+  .site-header {
+    padding: 12px 16px;
+  }
+
+  .page {
+    padding: 16px 12px 32px;
+  }
+
+  .product-table,
+  .product-table tbody,
+  .product-table tr,
+  .product-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .product-table {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .product-table thead {
+    display: none;
+  }
+
+  .product-table tr {
+    background: #fff;
+    border-radius: 6px;
+    padding: 8px 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+
+  .product-table td,
+  .product-table tbody tr:last-child td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 0;
+    border: none;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .product-table td::before {
+    content: attr(data-label);
+    color: #4b5563;
+    font-weight: 400;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .product-table td.product-name {
+    font-weight: 600;
+  }
+
+  .toolbar input,
+  .toolbar select {
+    flex: 1 1 100%;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
 }
