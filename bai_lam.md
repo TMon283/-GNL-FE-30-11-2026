@@ -1,12 +1,12 @@
 # BÀI LÀM – ĐÁNH GIÁ NĂNG LỰC FRONTEND (K24)
 
 - **Mã đề:** 02
-- **Họ tên:**
-- **Lớp:**
+- **Họ tên:** Hoàng Thái Minh
+- **Lớp:** HN-K24-CNTT4
 - **Link repository:**
-- **Hệ điều hành (Windows/macOS):**
+- **Hệ điều hành (Windows/macOS):** Window
 - **Mã commit P2 đã nộp trước phút 90 (gõ `git log --oneline -1`):**
-- **Phiên bản Node.js (gõ `node -v`):**
+- **Phiên bản Node.js (gõ `node -v`):** v22.18.0
 
 ## 4.1. Giao diện danh sách sản phẩm
 
