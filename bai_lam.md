@@ -5,7 +5,7 @@
 - **Lớp:** HN-K24-CNTT4
 - **Link repository:** https://github.com/TMon283/-GNL-FE-30-11-2026
 - **Hệ điều hành (Windows/macOS):** Window
-- **Mã commit P2 đã nộp trước phút 90 (gõ `git log --oneline -1`):**
+- **Mã commit P2 đã nộp trước phút 90 (gõ `git log --oneline -1`):** f4210be
 - **Phiên bản Node.js (gõ `node -v`):** v22.18.0
 
 ## 4.1. Giao diện danh sách sản phẩm
